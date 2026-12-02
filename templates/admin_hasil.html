@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Voucher berhasil diterbitkan{% endblock %}
+{% block body %}
+<h1>Voucher berhasil diterbitkan</h1>
+<p class="mut">Kode hanya ditampilkan di halaman ini. Basis data hanya menyimpan sidik jari SHA-256 dari kode.</p>
+<div class="kupon">
+<div><span class="mut">Volume air</span><div class="big">{{ payload.nominal_liter }} liter</div><p class="mut">Berlaku sampai {{ payload.expiry_at|dt }}</p></div>
+<div><img src="{{ qr }}" alt="QR kode voucher" width="168" height="168"></div>
+</div>
+<div class="card">
+<h2>Kode voucher</h2>
+<div class="tok" id="token-out">{{ token }}</div>
+<button class="g" data-copy="token-out">Salin kode</button>
+<h2 class="mt14">Sidik jari SHA-256</h2>
+<div class="tok">{{ fp }}</div>
+<h2>Isi voucher (JSON kanonis, 5 field)</h2>
+<pre>{{ kanonis }}</pre>
+<div class="row mt6"><a class="n on" href="{{ url_for('admin_terbitkan') }}">Terbitkan lagi</a><a class="n" href="{{ url_for('admin_vouchers') }}">Ke daftar voucher</a></div>
+</div>
+{% endblock %}

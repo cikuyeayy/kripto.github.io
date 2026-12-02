@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Pilih peran{% endblock %}
+{% block body %}
+<h1>Pilih peran</h1>
+<p class="mut">Setiap peran hanya melihat menu dan data yang dibutuhkannya.</p>
+<div class="pick">
+{% if ada_pelanggan %}<a href="{{ url_for('pelanggan') }}"><b>Pelanggan</b><span>Cek voucher dan QR. Tanpa login.</span></a>{% endif %}
+<a href="{{ url_for('petugas') }}"><b>Petugas</b><span>Tebus voucher di depot. Tanpa login.</span></a>
+<a href="{{ url_for('admin_vouchers') }}"><b>Admin</b><span>Terbitkan, batalkan, dan audit log. Perlu login.</span></a>
+</div>
+{% endblock %}

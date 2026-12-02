@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Audit log{% endblock %}
+{% block body %}
+<h1>Audit log</h1>
+<p class="mut">Hanya sidik jari token yang dicatat, tidak pernah token utuh.</p>
+<form method="get">
+<label for="aksi">Filter aksi</label>
+<select id="aksi" name="aksi" data-auto><option value="">Semua ({{ total }})</option>{% for a in semua %}<option{{ ' selected' if a == aksi }}>{{ a }}</option>{% endfor %}</select>
+<noscript><button class="g">Terapkan</button></noscript>
+</form>
+<div class="card w"><table>
+<tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Voucher</th><th>Sidik jari</th><th>Detail</th></tr>
+{% for r in rows %}<tr><td>{{ r.ts|dt }}</td><td>{{ r.actor }}</td><td>{{ r.action }}</td><td>{{ (r.voucher_id or '-')[:8] }}</td><td>{{ (r.fingerprint or '-')[:10] }}{{ '…' if r.fingerprint }}</td><td>{{ r.detail }}</td></tr>
+{% else %}<tr><td colspan="6">Belum ada catatan.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

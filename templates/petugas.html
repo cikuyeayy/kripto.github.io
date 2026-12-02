@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Penebusan{% endblock %}
+{% block body %}
+<h1>Penebusan voucher</h1>
+<p class="mut">Kode diperiksa tiga tahap (struktur, HMAC, skema), lalu status diubah dalam satu langkah atomik.</p>
+<form method="post" class="card" data-baca="{{ url_for('petugas_baca') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="nama">Nama petugas</label>
+<input id="nama" name="nama" value="{{ form.nama }}" required maxlength="40">
+<p class="mut">Label pencatatan, bukan bukti identitas.</p>
+<label for="token">Kode voucher</label>
+<textarea id="token" name="token" required maxlength="700">{{ form.token }}</textarea>
+<label for="volume">Volume yang ditebus (liter)</label>
+<input id="volume" name="volume" type="number" min="1" max="1000" step="1" value="{{ form.volume }}" placeholder="Terisi otomatis dari kode">
+<p class="mut" id="info">Terisi otomatis setelah kode voucher dimasukkan. Jika diubah, kode dianggap dimodifikasi dan akan ditolak (tanda HMAC tidak cocok).</p>
+<button>Tebus voucher</button>
+</form>
+{% if galat %}<div class="msg bad">{{ galat }}</div>{% endif %}
+{% if hasil %}
+<div class="msg {{ 'ok' if hasil.code == 'SUCCESS' else 'bad' }}">
+<b>{% if hasil.code == 'SUCCESS' %}Berhasil · {{ hasil.voucher.nominal_liter }} liter{% else %}Ditolak · REDEEM_FAIL_{{ hasil.code }}{% endif %}</b><br>
+{{ hasil.catatan }}{{ hasil.pesan }}<br><span class="mut">Sidik jari: {{ hasil.fingerprint[:24] }}…</span>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Masuk admin{% endblock %}
+{% block body %}
+<h1>Masuk admin</h1>
+<p class="mut">Hanya admin yang memakai login. Petugas dan pelanggan tidak perlu masuk.</p>
+<form method="post" class="card">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="password">Nama pengguna</label>
+<div class="sgw">
+<input id="password" name="password" type="text" autocomplete="off" required{% if saran %} data-saran="{{ saran }}"{% endif %}>
+{% if saran %}<div class="sg" id="sg" role="listbox" hidden><div id="sgi" role="option" tabindex="-1"><b>{{ saran }}</b><br><span class="mut">Akun demo admin</span></div></div>{% endif %}
+</div>
+<p class="mut">{% if saran %}Klik kolom untuk melihat akun demo.{% else %}Isi dengan ADMIN_PASSWORD dari berkas .env.{% endif %}</p>
+<button>Masuk</button>
+</form>
+{% endblock %}

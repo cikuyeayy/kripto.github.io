@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Cek voucher{% endblock %}
+{% block body %}
+<h1>Cek voucher</h1>
+<p class="mut">Masukkan kode voucher untuk melihat volume, masa berlaku, dan statusnya. Halaman ini tidak mengubah status. Penebusan dilakukan petugas di depot.</p>
+<form method="post" class="card">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="token">Kode voucher</label>
+<textarea id="token" name="token" required maxlength="700">{{ token }}</textarea>
+<button>Periksa voucher</button>
+</form>
+{% if hasil %}
+  {% if not hasil.ok %}<div class="msg bad">Kode voucher tidak valid. Periksa kembali atau minta kode baru ke depot.</div>
+  {% elif hasil.code == 'NOT_FOUND' %}<div class="msg bad">Voucher tidak ditemukan di sistem.</div>
+  {% else %}
+  <div class="kupon">
+    <div><span class="mut">Volume air</span><div class="big">{{ hasil.payload.nominal_liter }} liter</div>
+    <p>Berlaku sampai {{ hasil.payload.expiry_at|dt }}</p>
+    <p>Status: <span class="bd {{ hasil.status }}">{{ hasil.status }}</span></p>
+    <p class="mut">{% if hasil.status == 'issued' %}Tunjukkan kode atau QR ini ke petugas.{% else %}Voucher ini tidak dapat ditebus.{% endif %}</p></div>
+    <div><img src="{{ hasil.qr }}" alt="QR kode voucher" width="168" height="168"></div>
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

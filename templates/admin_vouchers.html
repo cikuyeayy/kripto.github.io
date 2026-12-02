@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Daftar voucher{% endblock %}
+{% block body %}
+<h1>Daftar voucher</h1>
+<p class="mut">Status kedaluwarsa disinkronkan saat halaman dibuka. Voucher hanya bisa dibatalkan selama berstatus issued.</p>
+<div class="sum">
+{% for s in ['issued', 'redeemed', 'expired', 'revoked'] %}<div><span class="mut">{{ s }}</span><b class="{{ s }}">{{ counts[s] }}</b></div>{% endfor %}
+</div>
+<div class="card w"><table>
+<tr><th>ID</th><th>Liter</th><th>Terbit</th><th>Kedaluwarsa</th><th>Status</th><th>Ditebus oleh</th><th></th></tr>
+{% for v in rows %}<tr>
+<td>{{ v.id[:8] }}…</td><td>{{ v.nominal_liter }}</td><td>{{ v.issued_at|dt }}</td><td>{{ v.expiry_at|dt }}</td>
+<td><span class="bd {{ v.status }}">{{ v.status }}</span></td><td>{{ v.redeemed_by or '-' }}</td>
+<td>{% if v.status == 'issued' %}<form class="inline" method="post" action="{{ url_for('admin_revoke', vid=v.id) }}" data-konfirmasi="Batalkan voucher ini? Voucher yang dibatalkan tidak bisa dipakai lagi."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="g">Batalkan</button></form>{% endif %}</td>
+</tr>{% else %}<tr><td colspan="7">Belum ada voucher.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

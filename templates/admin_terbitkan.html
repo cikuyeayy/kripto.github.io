@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Terbitkan voucher{% endblock %}
+{% block body %}
+<h1>Terbitkan voucher</h1>
+<form method="post" class="card">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="row">
+<div><label for="nominal">Volume (1 sampai 1000 liter)</label><input id="nominal" name="nominal" type="number" min="1" max="1000" value="20" required></div>
+<div><label for="ttl">Masa berlaku</label><select id="ttl" name="ttl">{% for k, n in durasi.items() %}<option value="{{ k }}"{{ ' selected' if k == '604800' }}>{{ n }}</option>{% endfor %}</select></div>
+</div>
+<button>Terbitkan voucher</button>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf_token() }}">
+<title>{% block title %}Voucher Air{% endblock %} - Depot Air Biru</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+{% set p = request.path %}
+{% set peran = 'Pelanggan' if p.startswith('/pelanggan') else 'Petugas' if p.startswith('/petugas') else 'Admin' if p.startswith('/admin') else '' %}
+{% set peran = '' if peran == 'Pelanggan' else peran %}
+<header><b>Depot Air Biru</b><nav>{% if peran %}<span class="role">Peran: {{ peran }}</span><a class="n swap" href="{{ url_for('index') }}">Ganti peran</a>{% endif %}</nav></header>
+{% if session.get('admin') and p.startswith('/admin') %}
+<div class="sub">
+<a class="n{{ ' on' if p.startswith('/admin/vouchers') }}" href="{{ url_for('admin_vouchers') }}">Daftar voucher</a>
+<a class="n{{ ' on' if p.startswith('/admin/terbitkan') }}" href="{{ url_for('admin_terbitkan') }}">Terbitkan</a>
+<a class="n{{ ' on' if p.startswith('/admin/audit') }}" href="{{ url_for('admin_audit') }}">Audit log</a>
+<form class="inline" method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Keluar</button></form>
+</div>
+{% endif %}
+<main>
+{% for kategori, pesan in get_flashed_messages(with_categories=true) %}<div class="msg {{ kategori }}">{{ pesan }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body></html>
